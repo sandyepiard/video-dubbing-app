@@ -1,5 +1,5 @@
-# page to read video file and display it in a video player => done
-# Form to set video dimensions
+# page to read video file and display it in a video player => DONE
+# Form to set video dimensions => DONE
 # Form to set number of person to dub in the video
 # Show dub displayer
 # Adjust dub displayer according to number of person

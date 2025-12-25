@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Edit image size</h2>
+<mat-dialog-content>
+    <mat-form-field>
+        <mat-label>Width: </mat-label>
+        <input matInput [(ngModel)]="width" />
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Height: </mat-label>
+        <input matInput [(ngModel)]="height" />
+    </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onClose()">Cancel</button>
+  <button matButton (click)="onSave()" cdkFocusInitial>Validate</button>
+</mat-dialog-actions>
