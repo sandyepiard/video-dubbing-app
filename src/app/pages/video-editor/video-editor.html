@@ -1,0 +1,9 @@
+<div class="page-content">
+    <label for="videoImporter">Import video</label>
+    <input id="videoImporter" type="file" (change)="onFileSelected($event)" accept="video/*" />
+    <video #videoPlayer width="640" height="480" controls>
+        @if (videoSrc) {
+            <source [src]="videoSrc"/>
+        }
+    </video>
+</div>
