@@ -1,12 +1,15 @@
 <div class="page-content">
-    <label for="videoImporter">Import video</label>
-    <input id="videoImporter" type="file" (change)="onFileSelected($event)" accept="video/*" />
+  <label for="videoImporter">Import video</label>
+  <input id="videoImporter" type="file" (change)="onFileSelected($event)" accept="video/*" />
 
-    <button mat-raised-button (click)="openEditImageSizeDialog()">Edit Image Size</button>
+  <button mat-raised-button (click)="openEditImageSizeDialog()">Edit Image Size</button>
 
+  <div class="video-container">
     <video #videoPlayer [width]="videoSize().width" [height]="videoSize().height" controls>
-        @if (videoSrc()) {
-            <source [src]="videoSrc()"/>
-        }
+      @if (videoSrc()) {
+      <source [src]="videoSrc()" />
+      }
     </video>
+    <app-dub-displayer></app-dub-displayer>
+  </div>
 </div>
