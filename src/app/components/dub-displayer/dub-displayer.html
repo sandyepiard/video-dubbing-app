@@ -1,7 +1,18 @@
 <div #dubDisplayer class="container">
-  <div class="read-line"></div>
+  <div #readLine class="read-line"></div>
   <div
     class="read-moving-indicator"
     [style.right]="currHorizontalPositionOfMovingIndicator()"
   ></div>
+
+  @for (dubSegment of currDubsToShow(); track $index) {
+    <app-dub-segment
+      [dubSegment]="dubSegment"
+      [nbPersonsToDub]="personsToDub().length"
+      [sectionDurationInSeconds]="sectionDurationInSeconds()"
+      [containerWidthInPixels]="containerWidthInPixels"
+      [zeroPositionInPixels]="readLinePositionInPixels"
+      [currHorizontalPositionOfMovingIndicator]="currHorizontalPositionOfMovingIndicator()"
+      [videoTimeCode]="videoTimeCode()"></app-dub-segment>
+  }
 </div>

@@ -1,0 +1,8 @@
+<div
+    class="dub-segment"
+    [style.height]="dubSegmentHeight()"
+    [style.left]="calculateLeftPosition(dubSegment.startTime)"
+    [style.width]="calculateWidth(dubSegment.startTime, dubSegment.endTime)"
+>
+    {{ dubSegment.text }}
+</div>
