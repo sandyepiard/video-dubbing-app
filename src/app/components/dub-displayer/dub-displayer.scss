@@ -22,4 +22,17 @@
     background-color: blue;
     animation: moveIndicator 5s linear infinite;
   }
+
+  .dubs-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    .person-dubs-container {
+      display: flex;
+    }
+  }
 }

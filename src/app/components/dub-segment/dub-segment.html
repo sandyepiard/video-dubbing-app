@@ -1,6 +1,7 @@
 <div
     class="dub-segment"
     [style.height]="dubSegmentHeight()"
+    [style.top]="calculateTopPosition()"
     [style.left]="calculateLeftPosition(dubSegment.startTime)"
     [style.width]="calculateWidth(dubSegment.startTime, dubSegment.endTime)"
 >

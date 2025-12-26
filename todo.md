@@ -8,13 +8,13 @@
 
 # Adjust dub displayer according to lecture of video => DONE
 
-# Adjust dub displayer according to number of person
+# Adjust dub displayer according to number of person => DONE
 
-# Form to set number of person to dub in the video
+# Form to set number of person to dub in the video => DONE
 
 # Add new line dub for a person starting and ending to a certain time of the video
 
-# show line dub in the dub displayer
+# show line dub in the dub displayer => DONE
 
 # Adjust speed of dub displayer when in lecture
 

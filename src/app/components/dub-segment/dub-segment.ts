@@ -9,9 +9,10 @@ import { Dub } from '../../types/dub.type';
   styleUrl: './dub-segment.scss',
 })
 export class DubSegment {
+  @Input({ required: true }) personIndex!: number;
   @Input({ required: true }) dubSegment!: Dub;
   @Input({ required: true }) nbPersonsToDub!: number;
-  @Input({ required: true }) sectionDurationInSeconds!: number;
+  @Input({ required: true }) containerHeightInPixels!: number;
   @Input({ required: true }) containerWidthInPixels!: number;
   @Input({ required: true }) currHorizontalPositionOfMovingIndicator!: string;
   @Input({ required: true }) zeroPositionInPixels!: number;
@@ -19,12 +20,21 @@ export class DubSegment {
 
   private readonly dubDisplayerService = inject(DubDisplayerService);
 
+  protected readonly sectionDurationInSeconds = this.dubDisplayerService.sectionDurationInSeconds;
+
   protected dubSegmentHeight = computed(() => {
     const personsCount = this.nbPersonsToDub;
-    const baseHeight = 10;
-
-    return `${baseHeight * personsCount}rem`;
+    return `${this.containerHeightInPixels / personsCount}px`;
   })
+
+  protected calculateTopPosition(): string {
+    const personIndex = this.personIndex
+    const heightPerPerson = this.dubSegmentHeight().replace('px', '');
+    const topPosition = personIndex * parseFloat(heightPerPerson);
+
+    return `${topPosition}px`;
+  }
+
 
   protected calculateLeftPosition(dubStartTime: number): string {
     const { containerWidthInPixels, zeroPositionInPixels, currHorizontalPositionOfMovingIndicator } = this;
@@ -43,8 +53,12 @@ export class DubSegment {
 
   protected calculateWidth(dubStartTime: number, dubEndTime: number): string {
     const { sectionDurationInSeconds, containerWidthInPixels } = this;
+
+    const sectionDurationInSecondsValue = sectionDurationInSeconds(); 
+
     const duration = dubEndTime - dubStartTime;
-    const width = (duration / sectionDurationInSeconds) * containerWidthInPixels;
+    const width = (duration / sectionDurationInSecondsValue) * containerWidthInPixels;
+    
     return `${width}px`;
   }
 }

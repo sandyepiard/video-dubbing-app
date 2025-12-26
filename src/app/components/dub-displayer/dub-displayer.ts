@@ -30,11 +30,15 @@ export class DubDisplayer {
     return this.dubDisplayer.nativeElement.clientWidth;
   }
 
+   get containerHeightInPixels(): number {
+    return this.dubDisplayer.nativeElement.clientHeight;
+  }
+
   get readLinePositionInPixels(): number {
     return this.readLine.nativeElement.offsetLeft || 0;
   }
 
-  protected currHorizontalPositionOfMovingIndicator = computed(() => {
+  protected readonly currHorizontalPositionOfMovingIndicator = computed(() => {
     const { sectionDurationInSeconds, containerWidthInPixels } = this;
 
     const timeCode = this.videoTimeCode();
@@ -56,6 +60,7 @@ export class DubDisplayer {
     const sectionsPassed = Math.floor(timeCode / sectionDurationInSecondsValue);
     const sectionStartTime = sectionsPassed * sectionDurationInSecondsValue;
     const sectionEndTime = sectionStartTime + sectionDurationInSecondsValue;
+
     return this.dubs().filter((dub) => {
       const dubStartsInSection =
         dub.startTime >= sectionStartTime && dub.startTime < sectionEndTime;
@@ -67,4 +72,13 @@ export class DubDisplayer {
       return dubStartsInSection || dubEndsInSection || dubSpansSection;
     });
   });
+
+  protected readonly currDubsToShowByPersons = computed(() => {
+    const personsToDub = this.personsToDub();
+    const dubsToShow = this.currDubsToShow();
+
+    return personsToDub.map(person => {
+      return dubsToShow.filter(dub => dub.dubbingPersonName === person);
+    });
+  })
 }

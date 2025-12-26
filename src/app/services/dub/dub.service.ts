@@ -6,10 +6,14 @@ import { Dub } from '../../types/dub.type';
 })
 export class DubService {
   private readonly dubs = signal<Dub[]>([
-    { id: 1, startTime: 0.5, endTime: 1.5, text: 'Hai, kore' },
-    { id: 2, startTime: 5.2, endTime: 7.2, text: 'Ashita, watakushi no tanjyobi na no' },
+    { dubbingPersonName: 'Alice', startTime: 0.5, endTime: 1.5, text: 'Hai, kore' },
+    { dubbingPersonName: 'Alice', startTime: 5.2, endTime: 7.2, text: 'Ashita, watakushi no tanjyobi na no' },
+    { dubbingPersonName: 'Alice', startTime: 7.6, endTime: 9.1, text: 'Motshiron, oyasutekudai imasu yo ne' },
+    { dubbingPersonName: 'Alice', startTime: 19, endTime: 19.8, text: 'idoi' },
+    { dubbingPersonName: 'Alice', startTime: 21, endTime: 23.5, text: 'Tesssst' },
+    { dubbingPersonName: 'Ken', startTime: 23, endTime: 24, text: 'Omae wa korosu' },
   ]);
-  private readonly personsToDub = signal<string[]>(['Alice']);
+  private readonly personsToDub = signal<string[]>(['Alice', 'Ken']);
 
   getDubs() {
     return this.dubs.asReadonly();

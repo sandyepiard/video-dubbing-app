@@ -5,14 +5,22 @@
     [style.right]="currHorizontalPositionOfMovingIndicator()"
   ></div>
 
-  @for (dubSegment of currDubsToShow(); track $index) {
-    <app-dub-segment
-      [dubSegment]="dubSegment"
-      [nbPersonsToDub]="personsToDub().length"
-      [sectionDurationInSeconds]="sectionDurationInSeconds()"
-      [containerWidthInPixels]="containerWidthInPixels"
-      [zeroPositionInPixels]="readLinePositionInPixels"
-      [currHorizontalPositionOfMovingIndicator]="currHorizontalPositionOfMovingIndicator()"
-      [videoTimeCode]="videoTimeCode()"></app-dub-segment>
-  }
+  <div class="dubs-container">
+    @for (currDubs of currDubsToShowByPersons(); track $index;  let personIndex = $index) {
+      <div class="person-dubs-container">
+        @for (dubSegment of currDubs; track $index) {
+          <app-dub-segment
+            [personIndex]="personIndex"
+            [dubSegment]="dubSegment"
+            [nbPersonsToDub]="personsToDub().length"
+            [containerHeightInPixels]="containerHeightInPixels"
+            [containerWidthInPixels]="containerWidthInPixels"
+            [zeroPositionInPixels]="readLinePositionInPixels"
+            [currHorizontalPositionOfMovingIndicator]="currHorizontalPositionOfMovingIndicator()"
+            [videoTimeCode]="videoTimeCode()">
+          </app-dub-segment>
+        }
+      </div>
+    }
+  </div>
 </div>
