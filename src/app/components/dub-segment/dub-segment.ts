@@ -1,6 +1,6 @@
 import { Component, computed, inject, Input } from '@angular/core';
-import { Dub } from '../../../../types/dub.type';
-import { DubDisplayerService } from '../../../dub-displayer/services/dub-displayer/dub-displayer.service';
+import { DubDisplayerService } from '../../services/dub-displayer/dub-displayer.service';
+import { Dub } from '../../types/dub.type';
 
 @Component({
   selector: 'app-dub-segment',

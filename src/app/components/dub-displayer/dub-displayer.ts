@@ -1,8 +1,8 @@
 import { Component, computed, ElementRef, inject, ViewChild } from '@angular/core';
-import { VideoService } from '../../features/edit-image-size/services/video/video.service';
-import { DubService } from '../../features/dub/services/dub/dub.service';
-import { DubSegment } from '../../features/dub-segment/components/dub-segment/dub-segment';
-import { DubDisplayerService } from '../../features/dub-displayer/services/dub-displayer/dub-displayer.service';
+import { DubSegment } from '../dub-segment/dub-segment';
+import { VideoService } from '../../services/video/video.service';
+import { DubService } from '../../services/dub/dub.service';
+import { DubDisplayerService } from '../../services/dub-displayer/dub-displayer.service';
 
 @Component({
   selector: 'app-dub-displayer',

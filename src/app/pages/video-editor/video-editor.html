@@ -3,11 +3,12 @@
   <input id="videoImporter" type="file" (change)="onFileSelected($event)" accept="video/*" />
 
   <button mat-raised-button (click)="openEditImageSizeDialog()">Edit Image Size</button>
+  <button mat-raised-button (click)="openEditPersonsToDubDialog()">Edit Persons to Dub</button>
 
   <div class="video-container">
     <video #videoPlayer [width]="videoSize().width" [height]="videoSize().height" controls>
       @if (videoSrc()) {
-      <source [src]="videoSrc()" />
+        <source [src]="videoSrc()" />
       }
     </video>
     <app-dub-displayer></app-dub-displayer>

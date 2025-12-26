@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Dub } from '../../../../types/dub.type';
+import { Dub } from '../../types/dub.type';
 
 @Injectable({
   providedIn: 'root',
@@ -17,5 +17,9 @@ export class DubService {
 
   getPersonsToDub() {
     return this.personsToDub.asReadonly();
+  }
+
+  setPersonsToDub(persons: string[]): void {
+    this.personsToDub.set(persons);
   }
 }

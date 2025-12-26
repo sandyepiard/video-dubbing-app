@@ -1,7 +1,6 @@
-import { Injectable, model, Signal, signal } from '@angular/core';
-import { defaultVideoSize } from '../../../../constants/video.const';
-import { VideoSize } from '../../../../types/video.type';
-import { Observable } from 'rxjs';
+import { Injectable, Signal, signal } from '@angular/core';
+import { VideoSize } from '../../types/video.type';
+import { defaultVideoSize } from '../../constants/video.const';
 
 @Injectable({
   providedIn: 'root',

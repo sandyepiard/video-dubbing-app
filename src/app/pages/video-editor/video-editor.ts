@@ -3,9 +3,10 @@ import { Component, ElementRef, inject, model, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { EditImageSizeDialog } from '../../features/edit-image-size/modals/edit-image-size-dialog/edit-image-size-dialog';
 import { VideoSize } from '../../types/video.type';
-import { VideoService } from '../../features/edit-image-size/services/video/video.service';
 import { MatButtonModule } from '@angular/material/button';
 import { DubDisplayer } from '../../components/dub-displayer/dub-displayer';
+import { VideoService } from '../../services/video/video.service';
+import { EditPersonsToDubDialog } from '../../modals/edit-persons-to-dub.dialog/edit-persons-to-dub.dialog';
 
 @Component({
   selector: 'app-video-editor',
@@ -63,4 +64,13 @@ export class VideoEditor {
       console.log('The dialog was closed');
     });
   }
+
+  openEditPersonsToDubDialog(): void {
+    const dialogRef = this.dialog.open(EditPersonsToDubDialog);
+
+    dialogRef.afterClosed().subscribe(() => {
+      console.log('The dialog was closed');
+    });
+  }
+
 }

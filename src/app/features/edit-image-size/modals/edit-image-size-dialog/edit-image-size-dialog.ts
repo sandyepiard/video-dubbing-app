@@ -12,8 +12,7 @@ import {
 } from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
-import { defaultVideoSize } from '../../../../constants/video.const';
-import { VideoService } from '../../services/video/video.service';
+import { VideoService } from '../../../../services/video/video.service';
 
 @Component({
   selector: 'app-edit-image-size-dialog',
