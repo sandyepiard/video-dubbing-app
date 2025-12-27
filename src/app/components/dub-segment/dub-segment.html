@@ -4,6 +4,7 @@
     [style.top]="calculateTopPosition()"
     [style.left]="calculateLeftPosition(dubSegment.startTime)"
     [style.width]="calculateWidth(dubSegment.startTime, dubSegment.endTime)"
+    [style.backgroundColor]="dubbingPerson.color"
 >
     {{ dubSegment.text }}
 </div>

@@ -1,11 +1,21 @@
 <h2 mat-dialog-title>Edit persons to dub</h2>
 <mat-dialog-content>
     @for (person of personsToDub(); track $index) {
-        <mat-form-field>
-            <mat-label>Person {{$index + 1}}: </mat-label>
-            <input matInput [(ngModel)]="personsToDub()[$index]" />
-            <button matButton (click)="removePerson($index)">Remove</button>            
-        </mat-form-field>
+        <div>
+            <mat-form-field>
+                <mat-label>Person {{$index + 1}}: </mat-label>
+                <input matInput [(ngModel)]="personsToDub()[$index].name" />          
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Person color: </mat-label>
+                <mat-select [(ngModel)]="personsToDub()[$index].color">
+                    @for (dubColorNameAndColor of dubColors | keyvalue; track dubColorNameAndColor.key) {
+                        <mat-option [value]="dubColorNameAndColor.value">{{dubColorNameAndColor.key}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <button matButton (click)="removePerson($index)">Remove</button>  
+        </div>
     }
     <button matButton (click)="addNewPerson()">Add new person</button>
 </mat-dialog-content>

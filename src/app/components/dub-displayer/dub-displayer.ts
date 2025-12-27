@@ -3,6 +3,7 @@ import { DubSegment } from '../dub-segment/dub-segment';
 import { VideoService } from '../../services/video/video.service';
 import { DubService } from '../../services/dub/dub.service';
 import { DubDisplayerService } from '../../services/dub-displayer/dub-displayer.service';
+import { PersonWithDubs } from '../../types/dub.type';
 
 @Component({
   selector: 'app-dub-displayer',
@@ -78,7 +79,10 @@ export class DubDisplayer {
     const dubsToShow = this.currDubsToShow();
 
     return personsToDub.map(person => {
-      return dubsToShow.filter(dub => dub.dubbingPersonName === person);
+      const dubs = dubsToShow.filter(dub => dub.dubbingPersonName === person.name);
+      const personWithDubs: PersonWithDubs = { person, dubs };
+
+      return personWithDubs;
     });
   })
 }

@@ -5,6 +5,9 @@ import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { DubService } from '../../services/dub/dub.service';
+import { MatSelectModule } from '@angular/material/select';
+import { KeyValuePipe } from '@angular/common';
+import { dubColors, DubPerson } from '../../types/dub.type';
 
 @Component({
   selector: 'app-edit-persons-to-dub.dialog',
@@ -16,20 +19,25 @@ import { DubService } from '../../services/dub/dub.service';
     MatDialogTitle,
     MatDialogContent,
     MatDialogActions,
+    MatSelectModule,
+    KeyValuePipe
   ],
   templateUrl: './edit-persons-to-dub.dialog.html',
   styleUrl: './edit-persons-to-dub.dialog.scss',
 })
 export class EditPersonsToDubDialog {
-private readonly dialogRef = inject(MatDialogRef<EditPersonsToDubDialog>);
+  private readonly dialogRef = inject(MatDialogRef<EditPersonsToDubDialog>);
   private readonly dubService = inject(DubService)
+
+  protected readonly dubColors = dubColors;
 
   protected personsToDub = model(this.dubService.getPersonsToDub()());
 
   protected addNewPerson(): void {
     const { personsToDub } = this;
 
-    personsToDub.set([...personsToDub(), '']);
+    const newPerson: DubPerson = { name: '', color: dubColors.red };
+    personsToDub.set([...personsToDub(), newPerson]);
   }
 
   protected removePerson(index: number): void {

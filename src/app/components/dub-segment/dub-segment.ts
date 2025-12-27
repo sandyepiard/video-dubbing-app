@@ -1,6 +1,6 @@
 import { Component, computed, inject, Input } from '@angular/core';
 import { DubDisplayerService } from '../../services/dub-displayer/dub-displayer.service';
-import { Dub } from '../../types/dub.type';
+import { Dub, DubPerson } from '../../types/dub.type';
 
 @Component({
   selector: 'app-dub-segment',
@@ -10,6 +10,7 @@ import { Dub } from '../../types/dub.type';
 })
 export class DubSegment {
   @Input({ required: true }) personIndex!: number;
+  @Input({ required: true }) dubbingPerson!: DubPerson;
   @Input({ required: true }) dubSegment!: Dub;
   @Input({ required: true }) nbPersonsToDub!: number;
   @Input({ required: true }) containerHeightInPixels!: number;

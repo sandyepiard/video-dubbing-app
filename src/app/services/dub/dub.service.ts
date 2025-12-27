@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Dub } from '../../types/dub.type';
+import { Dub, dubColors, DubPerson } from '../../types/dub.type';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +13,10 @@ export class DubService {
     { dubbingPersonName: 'Alice', startTime: 21, endTime: 23.5, text: 'Tesssst' },
     { dubbingPersonName: 'Ken', startTime: 23, endTime: 24, text: 'Omae wa korosu' },
   ]);
-  private readonly personsToDub = signal<string[]>(['Alice', 'Ken']);
+  private readonly personsToDub = signal<DubPerson[]>([
+    { name: 'Alice', color: dubColors.red },
+    { name: 'Ken', color: dubColors.blue },
+  ]);
 
   getDubs() {
     return this.dubs.asReadonly();
@@ -23,7 +26,7 @@ export class DubService {
     return this.personsToDub.asReadonly();
   }
 
-  setPersonsToDub(persons: string[]): void {
+  setPersonsToDub(persons: DubPerson[]): void {
     this.personsToDub.set(persons);
   }
 }

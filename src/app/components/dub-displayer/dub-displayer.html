@@ -6,11 +6,12 @@
   ></div>
 
   <div class="dubs-container">
-    @for (currDubs of currDubsToShowByPersons(); track $index;  let personIndex = $index) {
+    @for (currDubsWithPerson of currDubsToShowByPersons(); track $index;  let personIndex = $index) {
       <div class="person-dubs-container">
-        @for (dubSegment of currDubs; track $index) {
+        @for (dubSegment of currDubsWithPerson.dubs; track $index) {
           <app-dub-segment
             [personIndex]="personIndex"
+            [dubbingPerson]="currDubsWithPerson.person"
             [dubSegment]="dubSegment"
             [nbPersonsToDub]="personsToDub().length"
             [containerHeightInPixels]="containerHeightInPixels"
