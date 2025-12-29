@@ -1,0 +1,1 @@
+export type MouseDirection = 'left' | 'right' | null;

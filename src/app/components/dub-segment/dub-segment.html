@@ -2,9 +2,17 @@
     class="dub-segment"
     [style.height]="dubSegmentHeight()"
     [style.top]="calculateTopPosition()"
-    [style.left]="calculateLeftPosition(dubSegment.startTime)"
-    [style.width]="calculateWidth(dubSegment.startTime, dubSegment.endTime)"
+    [style.left]="calculateLeftPosition(currDubSegment()?.startTime ?? 0)"
+    [style.width]="segmentWidth()"
     [style.backgroundColor]="dubbingPerson.color"
+    [class.mouse-on-side]="currSegmentSide !== null"
+    [class.is-changing-segment-duration]="isSegmentBeingModified()"
+
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp()"
+    (pointerleave)="onPointerUp()"
+    (pointercancel)="onPointerUp()"
 >
-    {{ dubSegment.text }}
+    {{ currDubSegment()?.text }}
 </div>

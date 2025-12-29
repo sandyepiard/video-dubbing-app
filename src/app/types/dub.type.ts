@@ -1,4 +1,5 @@
 export interface Dub {
+  id: number
   dubbingPersonName: string,
   startTime: number;
   endTime: number;

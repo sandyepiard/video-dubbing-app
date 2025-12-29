@@ -1,7 +1,16 @@
 .dub-segment {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 10rem;
-    opacity: 0.5;
-  }
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 10rem;
+  opacity: 0.5;
+}
+
+.mouse-on-side {
+  cursor: col-resize;
+}
+
+.is-changing-segment-duration {
+  user-select: none;
+  opacity: 0.8;
+}
